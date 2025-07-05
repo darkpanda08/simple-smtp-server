@@ -1,4 +1,4 @@
-FROM node:18-slim
+FROM --platform=$TARGETPLATFORM node:18-slim
 
 WORKDIR /usr/src/app
 

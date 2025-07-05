@@ -4,6 +4,19 @@
 
 A lightweight SMTP server that captures emails and saves them locally or uploads to AWS S3 bucket.
 
+## Compatibility
+
+This SMTP server container image supports:
+- AMD64 (x86_64) architecture
+  - Regular Intel/AMD processors
+  - Most cloud providers' default instances
+- ARM64 architecture
+  - Apple Silicon
+  - AWS Graviton processors
+  - Other ARM64-based systems
+
+The pre-built image automatically selects the correct architecture for your system.
+
 ## Installation
 
 ```bash
@@ -109,9 +122,10 @@ Create an IAM user/role with the following policy:
 ## Docker
 
 ### Option 1: Using Pre-built Image
+The pre-built image supports both AMD64 (x86) and ARM64 architectures automatically.
 
 ```bash
-# Pull image from GitHub Container Registry
+# Pull image from GitHub Container Registry.
 docker pull ghcr.io/darkpanda08/simple-smtp-server:latest
 
 # Run with local storage
@@ -139,10 +153,39 @@ docker run -d \
 
 ### Option 2: Building Locally
 
-```bash
-# Build image
-docker build -t smtp-server .
+#### Building the Image
 
+Choose one of these build methods:
+
+1. **Simple Build (Current Architecture Only)**
+    ```bash
+    # Build image for your current system architecture
+    docker build -t smtp-server .
+    ```
+
+2. **Multi-Architecture Build**
+
+    ```bash
+    # Create and use a builder
+    docker buildx create --use
+
+    # Build for multiple architectures
+    docker buildx build --platform linux/amd64,linux/arm64 -t smtp-server .
+    ```
+
+3. **Architecture-Specific Build**
+
+    ```bash
+    # For AMD64 (x86_64) systems
+    docker build --platform linux/amd64 -t smtp-server .
+
+    # For ARM64 systems
+    docker build --platform linux/arm64 -t smtp-server .
+    ```
+
+#### Running the Container
+
+```bash
 # Create emails directory if it doesn't exist
 mkdir -p emails
 
